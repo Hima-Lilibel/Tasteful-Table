@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8"> 
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Tasteful Table: Modern Grid Layout (Grey Theme)</title>
+    <style>
+        /* General Reset and Base Styles */
+        body {
+            background-color: #f7f7f7; 
+            color: #333333; 
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Max/Min Width Application --- */
+        .h01, .content-box, .recipe-grid {
+            max-width: 1200px; 
+            min-width: 320px; 
+            width: 90%; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- CSS Animations Keyframes --- */
+
+        /* Header Fade-In Effect */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Image Zoom-in Effect */
+        @keyframes imageZoom {
+            from { opacity: 0.5; transform: scale(1.0); }
+            to { opacity: 1; transform: scale(1.05); }
+        }
+
+        /* Video Slide-Up Effect */
+        @keyframes videoSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Recipe Grid Slide-In Effect (NEW) */
+        @keyframes gridSlideIn {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* List Item Staggered Fade-in (NEW) */
+        @keyframes listItemFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Typing Effect for Footer (NEW) */
+        @keyframes typing {
+          from { width: 0 }
+          to { width: 100% }
+        }
+        @keyframes blink-caret {
+          from, to { border-color: transparent }
+          50% { border-color: #6c757d; }
+        }
+
+        /* Keyframes for Subtle Pulse Hover Effect on Recipe Boxes */
+        @keyframes subtlePulse {
+            0% { box-shadow: 0 0 0 0 rgba(108, 117, 125, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(108, 117, 125, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(108, 117, 125, 0); }
+        }
+
+        /* Header Bar Styling */
+        .h01 {
+            background-color: #6c757d; 
+            color: white;
+            text-align: center;
+            height: 70px;
+            padding-top: 20px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            
+            opacity: 0; 
+            animation: fadeIn 2s ease-out forwards; 
+            font-size: 1.5em; 
+        }
+
+        /* General Content Box Styling */
+        .content-box {
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Specific Div Overrides */
+        div {
+            background-color: inherit; 
+            padding: 0;
+            border: none;
+            margin: 0;
+        }
+
+        h1, h2, h3 {
+            color: #495057; 
+        }
+        
+        /* Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9em;
+            margin-top: 10px;
+            background-color: #f1f3f5; 
+        }
+        table, th, td {
+            border: 1px solid #ced4da;
+            padding: 8px;
+            text-align: left;
+            color: #343a40;
+        }
+        th {
+            background-color: #adb5bd; 
+            color: #333333;
+        }
+        
+        /* Table Row Hover (NEW) */
+        #recipe-quantity-table tr:hover {
+            background-color: #e9ecef;
+            transition: background-color 0.2s ease;
+        }
+
+        /* List Item Styling (NEW STAGGER) */
+        li {
+            font-size: 1.0em;
+            color: #495057;
+            opacity: 0; /* Start invisible for animation */
+            animation: listItemFade 0.5s ease-out forwards;
+        }
+        /* Staggered Delay for list items */
+        #ingredients-wrapper li:nth-child(1) { animation-delay: 1.5s; }
+        #ingredients-wrapper li:nth-child(2) { animation-delay: 1.6s; }
+        #ingredients-wrapper li:nth-child(3) { animation-delay: 1.7s; }
+        #ingredients-wrapper li:nth-child(4) { animation-delay: 1.8s; }
+        #ingredients-wrapper li:nth-child(5) { animation-delay: 1.9s; }
+        #ingredients-wrapper li:nth-child(6) { animation-delay: 2.0s; }
+        
+        #procedure-wrapper li:nth-child(1) { animation-delay: 2.1s; }
+        #procedure-wrapper li:nth-child(2) { animation-delay: 2.2s; }
+        #procedure-wrapper li:nth-child(3) { animation-delay: 2.3s; }
+        #procedure-wrapper li:nth-child(4) { animation-delay: 2.4s; }
+        #procedure-wrapper li:nth-child(5) { animation-delay: 2.5s; }
+        #procedure-wrapper li:nth-child(6) { animation-delay: 2.6s; }
+
+
+        /* Image Styling with Animation/Transition */
+        .image {
+            width: 100%; 
+            height: auto;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            animation: imageZoom 1s ease-out forwards;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .image:hover {
+            transform: scale(1.05) rotateZ(1deg); 
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Recipe Index Navigation Styles */
+        .index-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        .index-list > div {
+            background-color: #e9ecef; 
+            padding: 15px;
+            border-radius: 6px;
+            flex-grow: 1;
+            margin: 10px; 
+            min-width: 200px; 
+            transition: background-color 0.3s ease; 
+        }
+        .index-list > div:hover {
+            background-color: #ced4da; 
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle lift on index hover */
+        }
+        
+        /* DOM Element Styling: New classes for grid areas */
+        .dish-image { grid-area: dish-image; }
+        .recipe-ingredients { grid-area: recipe-ingredients; }
+        .cook-procedure { grid-area: cook-procedure; }
+        .quantity-table { grid-area: quantity-table; }
+        .recipe-video { grid-area: recipe-video; }
+        .recipe-header { grid-area: recipe-header; }
+        .recipe-footer { grid-area: recipe-footer; }
+
+
+        /* --- CSS GRID PATTERN (.recipe-grid) --- */
+        .recipe-grid {
+            display: grid;
+            /* Update grid-area names */
+            grid-template-columns: 1.5fr 1fr 1fr; 
+            grid-template-areas:
+                "recipe-header recipe-header recipe-header"
+                "dish-image recipe-ingredients cook-procedure"
+                "dish-image quantity-table recipe-video"
+                "recipe-footer recipe-footer recipe-footer";
+            
+            grid-gap: 20px; 
+            padding: 30px;
+            
+            background-color: white;
+            border: 2px solid #6c757d; 
+            border-radius: 12px;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            
+            /* Grid Slide-In Animation (NEW) */
+            opacity: 0;
+            animation: gridSlideIn 1s ease-out forwards 0.5s; /* Delay start */
+        }
+
+        /* Apply subtle hover animation to ingredient/procedure boxes */
+        .recipe-grid > #ingredients-wrapper,
+        .recipe-grid > #procedure-wrapper {
+            background-color: #e9ecef; 
+            padding: 15px;
+            border-radius: 6px;
+            transition: box-shadow 0.5s ease;
+        }
+        
+        .recipe-grid > #ingredients-wrapper:hover,
+        .recipe-grid > #procedure-wrapper:hover {
+            box-shadow: 0 0 10px rgba(108, 117, 125, 0.6);
+            animation: subtlePulse 1.5s infinite alternate; 
+        }
+        
+        /* Video Styling with Animation/Transition */
+        .recipe-grid > video {
+            grid-area: recipe-video; /* Changed to new name */
+            width: 100%;
+            height: auto;
+            min-height: 250px; 
+            background-color: black;
+            border-radius: 6px;
+            align-self: start;
+            
+            opacity: 0;
+            animation: videoSlideUp 1.5s ease-out forwards 0.5s; 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .recipe-grid > video:hover {
+            transform: scale(1.02); 
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Footer Typing Effect Target (NEW) */
+        .typing-effect {
+            overflow: hidden; /* Ensures the text appears one letter at a time */
+            white-space: nowrap; /* Keeps the content on a single line */
+            border-right: 0.15em solid #6c757d; /* The blinking caret */
+            width: 0;
+            animation: 
+                typing 3.5s steps(35, end) forwards,
+                blink-caret 0.75s step-end infinite;
+            display: inline-block;
+        }
+
+        /* --- Media Query for Mobile Layout (Single Column) --- */
+        @media (max-width: 768px) {
+            .recipe-grid {
+                grid-template-columns: 1fr; 
+                grid-template-areas:
+                    "recipe-header"
+                    "dish-image"
+                    "recipe-ingredients"
+                    "cook-procedure"
+                    "quantity-table"
+                    "recipe-video"
+                    "recipe-footer";
+                padding: 15px; 
+                grid-gap: 15px; 
+                animation: none; /* Disable grid slide-in on mobile */
+            }
+
+            /* Reset animation-specific transforms on mobile for cleaner look */
+            .recipe-grid > .image,
+            .recipe-grid > video {
+                transform: none;
+                animation: none;
+                height: auto;
+                min-height: 0;
+            }
+
+            /* Disable list item stagger on mobile for speed */
+            li {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            
+            .typing-effect {
+                animation: none;
+                width: auto;
+                border-right: none;
+            }
+        }
+        
+        /* Link/Button specific color overrides */
+        a {
+            color: #495057; 
+        }
+        button[type="submit"] {
+            background-color: #6c757d !important; 
+        }
+
+    </style>
+    </head>
+    <body>
+        <h1 class="h01">TASTEFUL TABLE</h1>
+        
+        <div class="content-box">
+            <h2>Welcome to Tasteful Table</h2>
+            <p style="color: #495057;">Discover delicious recipes and new techniques on a journey of flavor. 
+                From simple weeknight meals to gourmet adventures, this channel inspires cooking.</p>
+        </div>
+        
+        <div class="content-box">
+            <h1>RECIPE INDEX</h1>
+            <div class="index-list">
+                <div class="new">
+                    <h3><a href="#Recipe1" style="color:#495057;">RECIPE 1: Chicken Briyani (NonVeg)</a></h3>
+                </div>
+                <div class="new">
+                    <h3><a href="#Recipe2" style="color:#495057;">RECIPE 2: Mutton Briyani (Non-Veg)</a></h3>
+                </div>
+                <div class="new">
+                    <h3><a href="#Recipe3" style="color:#495057;">RECIPE 3: Sambar (Veg)</a></h3>
+                </div>
+                <div class="new">
+                    <h3><a href="#Recipe4" style="color:#495057;">RECIPE 4: Rasam (Veg)</a></h3>
+                </div>
+            </div>
+        </div>
+        
+        <div id="Recipe1" title="Chicken Briyani" class="recipe-grid">
+            <h1 class="recipe-header">RECIPE 1: Chicken Briyani (NonVeg) </h1>
+            
+            <img class="image dish-image" src="chicken.jpg" alt="Chicken Briyani">
+            
+            <div id="ingredients-wrapper" class="recipe-ingredients">
+                <h2>INGREDIENTS:</h2>
+                <ul>
+                    <li>Basmati Rice</li>
+                    <li>Chicken</li>
+                    <li>Curd</li>
+                    <li>Spices</li>
+                    <li>Ginger-Garlic Paste</li>
+                    <li>Onions</li>
+                    <li>Oil or Ghee</li>
+                </ul>
+            </div>
+            
+            <div id="procedure-wrapper" class="cook-procedure">
+                <h2>PROCEDURE:</h2>
+                <ol>
+                    <li>Marinate chicken with curd, pastes, and spices.</li>
+                    <li>Fry onions until golden brown in ghee/oil.</li>
+                    <li>Sauté marinated chicken until partially cooked.</li>
+                    <li>Boil rice until 3/4 done (al dente).</li>
+                    <li>Layer chicken and rice (dum process).</li>
+                    <li>Steam until fully cooked. Fluff gently.</li>
+                </ol>
+            </div>
+            
+            <table id="recipe-quantity-table" class="quantity-table">
+                <tr>
+                    <td>Sl no</td>
+                    <td>Items</td>
+                    <td>Quantity</td>
+                </tr>
+                <tr>
+                    <th>1</th>
+                    <th>Basmati Rice</th>
+                    <th>1 kg</th>
+                </tr>
+                <tr>
+                    <th>2</th>
+                    <th>Chicken</th>
+                    <th>1 kg</th>
+                </tr>
+                <tr>
+                    <th>3</th>
+                    <th>Curd</th>
+                    <th>2 Spoon</th>
+                </tr>
+                <tr>
+                    <th>4</th>
+                    <th>Ginger-Garlic Paste</th>
+                    <th>1/2 Spoon</th>
+                </tr>
+                <tr>
+                    <th>5</th>
+                    <th>Onions</th>
+                    <th>2</th>
+                </tr>
+                <tr>
+                    <th>6</th>
+                    <th>Spices</th>
+                    <th>1/2 Spoon</th>
+                </tr>
+            </table>
+            
+            <video class="recipe-video" width="100%" height="auto" controls >
+                <source src="chickvd.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="recipe-footer" style="text-align: right; color: #6c757d; font-style: italic; margin-top: 10px;">
+                Recipe by Tasteful Table - Serve with Raita!
+            </div>
+        </div>
+        
+        <div id="Recipe2" title="Mutton Briyani" class="recipe-grid">
+            <h1 class="recipe-header">RECIPE 2: Mutton Briyani (Non Veg)</h1>
+            
+            <img class="image dish-image" src="mutton.jpg" alt="Mutton Briyani">
+            
+            <div id="ingredients-wrapper" class="recipe-ingredients">
+                <h2>INGREDIENTS:</h2>
+                <ul>
+                    <li>Basmati Rice</li>
+                    <li>Mutton</li>
+                    <li>Curd</li>
+                    <li>Spices</li>
+                    <li>Ginger-Garlic Paste</li>
+                    <li>Onions</li>
+                    <li>Oil or Ghee</li>
+                </ul>
+            </div>
+            
+            <div id="procedure-wrapper" class="cook-procedure">
+                <h2>PROCEDURE:</h2>
+                <ol>
+                    <li>Marinate mutton with yogurt and spices.</li>
+                    <li>Pressure cook mutton until nearly tender.</li>
+                    <li>Prepare rice, boiling it until 3/4 done.</li>
+                    <li>Layer par-cooked rice over mutton gravy.</li>
+                    <li>Seal and cook on low heat (dum process) until tender.</li>
+                </ol>
+            </div>
+            
+            <table id="recipe-quantity-table" class="quantity-table">
+                <tr>
+                    <td>Sl no</td>
+                    <td>Items</td>
+                    <td>Quantity</td>
+                </tr>
+                <tr>
+                    <th>1</th>
+                    <th>Basmati Rice</th>
+                    <th>1 kg</th>
+                </tr>
+                <tr>
+                    <th>2</th>
+                    <th>Mutton</th>
+                    <th>1 kg</th>
+                </tr>
+                <tr>
+                    <th>3</th>
+                    <th>Curd</th>
+                    <th>2 Spoon</th>
+                </tr>
+                <tr>
+                    <th>4</th>
+                    <th>Ginger-Garlic Paste</th>
+                    <th>1/2 Spoon</th>
+                </tr>
+                <tr>
+                    <th>5</th>
+                    <th>Onions</th>
+                    <th>2</th>
+                </tr>
+                <tr>
+                    <th>6</th>
+                    <th>Spices</th>
+                    <th>1/2 Spoon</th>
+                </tr>
+            </table>
+            
+            <video class="recipe-video" width="100%" height="auto" controls >
+                <source src="muttonvd.mp4" type="video/mp4">
+                Your browser does support the video tag.
+            </video>
+            <div class="recipe-footer" style="text-align: right; color: #6c757d; font-style: italic; margin-top: 10px;">
+                Recipe by Tasteful Table - Enjoy the rich flavor!
+            </div>
+        </div>
+
+        <div id="Recipe3" title="Sambar (Veg)" class="recipe-grid">
+            <h1 class="recipe-header">RECIPE 3: Sambar (Veg)</h1>
+            
+            <img class="image dish-image" src="sambar.jpg" alt="Sambar">
+            
+            <div id="ingredients-wrapper" class="recipe-ingredients">
+                <h2>INGREDIENTS:</h2>
+                <ul>
+                    <li>Toor Dal </li>
+                    <li>Tamarind</li>
+                    <li>Sambar Powder</li>
+                    <li>Vegetables</li>
+                    <li>Coriander Leaves</li>
+                    <li>Masalas</li>
+                </ul>
+            </div>
+            
+            <div id="procedure-wrapper" class="cook-procedure">
+                <h2>PROCEDURE:</h2>
+                <ol>
+                    <li>Cook Toor Dal until soft and mashed.</li>
+                    <li>Sauté chopped vegetables and spices.</li>
+                    <li>Add tamarind pulp and sambar powder, then boil.</li>
+                    <li>Mix in mashed dal and simmer until flavors blend.</li>
+                    <li>Prepare tempering (mustard seeds, curry leaves) and add to sambar.</li>
+                </ol>
+            </div>
+            
+            <table id="recipe-quantity-table" class="quantity-table">
+                <tr>
+                    <td>Sl no</td>
+                    <td>Items</td>
+                    <td>Quantity</td>
+                </tr>
+                <tr>
+                    <th>1</th>
+                    <th>Toor Dal</th>
+                    <th>1 kg</th>
+                </tr>
+                <tr>
+                    <th>2</th>
+                    <th>Tamarind</th>
+                    <th>1 kg</th>
+                </tr>
+                <tr>
+                    <th>3</th>
+                    <th>Sambar Powder</th>
+                    <th>2 Spoon</th>
+                </tr>
+                <tr>
+                    <th>4</th>
+                    <th>Vegetables</th>
+                    <th>1/2 Spoon</th>
+                </tr>
+                <tr>
+                    <th>5</th>
+                    <th>Coriander Leaves</th>
+                    <th>2</th>
+                </tr>
+                <tr>
+                    <th>6</th>
+                    <th>Masalas</th>
+                    <th>1/2 Spoon</th>
+                </tr>
+            </table>
+            
+            <video class="recipe-video" width="100%" height="auto" controls >
+                <source src="sambar.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="recipe-footer" style="text-align: right; color: #6c757d; font-style: italic; margin-top: 10px;">
+                Recipe by Tasteful Table - Great with Idli or Dosa!
+            </div>
+        </div>
+
+        <div id="Recipe4" title="Rasam (Veg)" class="recipe-grid">
+            <h1 class="recipe-header">RECIPE 4: Rasam (Veg)</h1>
+            
+            <img class="image dish-image" src="rasam.jpg" alt="Rasam">
+            
+            <div id="ingredients-wrapper" class="recipe-ingredients">
+                <h2>INGREDIENTS:</h2>
+                <ul>
+                    <li>Tamarind</li>
+                    <li>Tomatoes</li>
+                    <li>Rasam Powder</li>
+                    <li>Oil or Ghee</li>
+                    <li>Curry Leaves</li>
+                    <li>Masalas</li>
+                </ul>
+            </div>
+            
+            <div id="procedure-wrapper" class="cook-procedure">
+                <h2>PROCEDURE:</h2>
+                <ol>
+                    <li>Soak tamarind and extract pulp.</li>
+                    <li>Mix tamarind water, tomatoes, rasam powder, and salt; boil.</li>
+                    <li>Prepare tempering (ghee, mustard, cumin, curry leaves, asafoetida).</li>
+                    <li>Add tempering to the boiling mixture.</li>
+                    <li>Simmer until frothy (do not over-boil), garnish with coriander.</li>
+                </ol>
+            </div>
+            
+            <table id="recipe-quantity-table" class="quantity-table">
+                <tr>
+                    <td>Sl no</td>
+                    <td>Items</td>
+                    <td>Quantity</td>
+                </tr>
+                <tr>
+                    <th>1</th>
+                    <th>Tamarind</th>
+                    <th>1 kg</th>
+                </tr>
+                <tr>
+                    <th>2</th>
+                    <th>Tomatoes</th>
+                    <th>1 kg</th>
+                </tr>
+                <tr>
+                    <th>3</th>
+                    <th>Rasam Powder</th>
+                    <th>2 Spoon</th>
+                </tr>
+                <tr>
+                    <th>4</th>
+                    <th>Oil or Ghee</th>
+                    <th>1/2 Spoon</th>
+                </tr>
+                <tr>
+                    <th>5</th>
+                    <th>Curry Leaves</th>
+                    <th>2</th>
+                </tr>
+                <tr>
+                    <th>6</th>
+                    <th>Masalas</th>
+                    <th>1/2 Spoon</th>
+                </tr>
+            </table>
+            
+            <video class="recipe-video" width="100%" height="auto" controls >
+                <source src="rasam.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="recipe-footer" style="text-align: right; color: #6c757d; font-style: italic; margin-top: 10px;">
+                Recipe by Tasteful Table - The perfect comfort soup!
+            </div>
+        </div>
+
+
+        <div class="content-box">
+            <h2>LOCATION & REVIEW</h2>
+            <p style="color: #495057;">Find us and leave a review below!</p>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.250554030616!2d144.9602058153213!3d-37.81720897975161!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad65d4c2b349649%3A0xb6899234e561db18!2sMelbourne%20VIC%2C%20Australia!5e0!3m2!1sen!2sin!4v1677891234567!5m2!1sen!2sin"
+                width="100%" height="450" style="border:0; border-radius: 6px; margin-bottom: 20px;" allowfullscreen="" loading="lazy"
+                ></iframe>
+
+            <div style="background-color: #f7f7f7; padding: 20px; border-radius: 6px;">
+                <h3 style="color: #6c757d;">Rate Your Experience:</h3>
+                <form action="recordpage2-4.html">
+                    <input type="radio" id="star5" name="REVIEW" value="5" required>
+                    <label for="star5">⭐⭐⭐⭐⭐ Excellent (5 Stars)</label><br>
+                    <input type="radio" id="star4" name="REVIEW" value="4">
+                    <label for="star4">⭐⭐⭐⭐ Good (4 Stars)</label><br>
+                    <input type="radio" id="star3" name="REVIEW" value="3">
+                    <label for="star3">⭐⭐⭐ Average (3 Stars)</label><br>
+                    <input type="radio" id="star2" name="REVIEW" value="2">
+                    <label for="star2">⭐⭐ Poor (2 Stars)</label><br>
+                    <input type="radio" id="star1" name="REVIEW" value="1">
+                    <label for="star1">⭐ Terrible (1 Star)</label><br>
+                    <button type="submit" style="background-color: #6c757d; color: white; padding: 8px 15px; border: none; border-radius: 4px; margin-top: 10px; cursor: pointer;">Submit Review</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="content-box">
+            <footer>
+                <p style="color: #6c757d;">© 2025 The Modern Tasteful Table. All rights reserved.</p> 
+                <p style="color: #6c757d;">Contact: <a href="mailto:contact@tastefultable.com" style="color:#495057;">contact@tastefultable.com</a></p> 
+            </footer>
+        </div>
+        
+        <br>
+        <div class="content-box" style="text-align: center;">
+            <h1 style="color: #6c757d;" class="typing-effect">THANK YOU FOR COOKING WITH US!</h1>
+        </div>
+        <br>
+    </body>
+</html>

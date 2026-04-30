@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TASTEFUL TABLE Login</title>
+    <style>
+        body {
+            background-color: honeydew;
+            font-style: normal;
+            height: 100vh;
+            margin: 0; 
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr; 
+            grid-template-rows: auto 1fr auto; 
+            grid-template-areas:
+                "page-header"
+                "page-content"
+                "page-footer";
+        }
+        .page-header {
+            grid-area: page-header;
+            text-align: center;
+            padding: 50px 0;
+            background-color: rgb(246, 180, 180); 
+        }
+        h1 {
+            font-size: xx-large;
+            color: rgb(219, 87, 92);
+            margin: 0; 
+        }
+        h3 {
+            color: black;
+            text-align: center;
+            margin-top: 5px;
+            font-size: large;
+        }
+        .main-box-container {
+            grid-area: page-content;
+            display: flex;
+            align-items: center; 
+            justify-content: center;
+        }
+        div.login-box {
+            border-width: 5px; 
+            border-style:solid; 
+            border-color: darkslategray; 
+            background-color: azure;
+            padding: 40px; 
+            margin: 20px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 500px;
+            width: 90%;
+        }
+        .signup-footer {
+            grid-area: page-footer;
+            padding: 10px;
+            background-color: rgb(146, 70, 95);
+            text-align: center;
+        }
+        .signup-footer h2 {
+            margin: 0;
+        }
+        
+        
+
+    </style>
+</head>
+<body>
+    
+    <div class="page-header">
+        <h1>TASTEFUL TABLE</h1>
+        
+    </div>
+
+      
+
+    <div class="main-box-container">
+        
+        <div class="login-box">
+            <h2>Login</h2>
+            <form action="Tastefultable-7grid.html" method="get">
+                Enter your username:<input type="name" required><br><br>
+                Enter your password:<input type="phno" required><br><br>
+                <input type="submit" value="login">
+            </form>
+        </div>
+    </div>
+    
+    <div class="signup-footer">
+        <h2>Don't have an account?<a href="signup-T-7.html">Sign up here</a></h2>
+    </div>
+</body>
+</html>
